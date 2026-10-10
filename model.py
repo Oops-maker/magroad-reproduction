@@ -1148,7 +1148,7 @@ class MaGRoad(pl.LightningModule):
 
         # Save predictions and GT to disk for offline threshold computation
         try:
-            save_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'compute_threshold', 'dump', f'batch_{batch_idx:06d}')
+            save_dir = os.path.join(os.environ['MAGROAD_THRESHOLD_DUMP'], f'batch_{batch_idx:06d}')
             os.makedirs(save_dir, exist_ok=True)
             # predictions to uint8 [0,255]
             kp_pred_u8 = torch.round(mask_scores[..., 0].detach().clamp(0, 1) * 255).to(torch.uint8).cpu().numpy()
@@ -1163,7 +1163,7 @@ class MaGRoad(pl.LightningModule):
             np.save(os.path.join(save_dir, 'gt_road_mask.npy'), road_gt_u8)
             del kp_pred_u8, road_pred_u8, kp_gt_u8, road_gt_u8
         except Exception as e:
-            print(f'[test_step] Error saving masks for batch {batch_idx}: {e}')
+            raise RuntimeError('Threshold dump failed') from e
         
         valid = valid.to(torch.int32)
         topo_gt = (1 - valid) * -1 + valid * topo_gt

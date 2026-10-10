@@ -396,7 +396,7 @@ if __name__ == "__main__":
 
     elif config.DATASET == 'wildroad':
         test_img_indices = list(range(34))
-        rgb_pattern = './wildroad/wild_road/test/data{}.jpg'
+        rgb_pattern = os.path.join(os.environ['MAGROAD_DATA_ROOT'], 'wild_road/test/data{}.jpg')
 
     elif config.DATASET == 'wildroad_test_patches':
         test_img_indices = list(range(1334))
@@ -417,10 +417,12 @@ if __name__ == "__main__":
         # [H, W, C] RGB
         img = read_rgb_img(rgb_pattern.format(img_id))
         print(img.shape)
-        start_seconds = time.time()
+        torch.cuda.synchronize(device)
+        start_seconds = time.perf_counter()
         # coords in (r, c)
         pred_nodes, pred_edges, itsc_mask, road_mask = infer_one_img(net, img, config)
-        end_seconds = time.time()
+        torch.cuda.synchronize(device)
+        end_seconds = time.perf_counter()
         total_inference_seconds += (end_seconds - start_seconds)
 
         # compute gt

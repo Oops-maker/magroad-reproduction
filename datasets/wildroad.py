@@ -417,7 +417,7 @@ class WildRoadSatMapDataset(Dataset):
         self.IMAGE_SIZE = 1024  # wildroad uses 1024x1024 patches
         self.SAMPLE_MARGIN = config.SAMPLE_MARGIN
         
-        base_dir = './wildroad'
+        base_dir = os.environ.get('MAGROAD_DATA_ROOT', './wildroad')
         glg_base_dir = os.path.join(base_dir, 'wild_road_GLG')
         
         # Collect tile IDs from each split folder
@@ -497,12 +497,10 @@ class WildRoadSatMapDataset(Dataset):
 
             # Strict correspondence check
             if not (os.path.exists(rgb_path) and os.path.exists(keypoint_mask_path) and os.path.exists(road_mask_path)):
-                print(f'===== skipped tile {tile_id}: missing RGB or masks =====')
-                continue
+                raise FileNotFoundError(f'Missing RGB/masks for tile {tile_id}: {rgb_path}')
             state_path = os.path.join(tile_dir, 'glg_state.pkl')
             if not os.path.exists(state_path):
-                print(f'===== skipped tile {tile_id}: missing GLG state {state_path} =====')
-                continue
+                raise FileNotFoundError(state_path)
 
             self.rgb_paths.append(rgb_path)
             self.keypoint_mask_paths.append(keypoint_mask_path)
