@@ -1,5 +1,5 @@
 DATASET: 'wildroad'
-MODEL_NAME: 'MaGRoad' # MaGRoad, SAMRoadplus
+MODEL_NAME: 'SAMRoadplus' # MaGRoad, SAMRoadplus
 
 # IN1k + MAE only
 NO_SAM: False
@@ -39,7 +39,7 @@ LAMBDA_COMPETE: 0.2 # 0.1
 BCE_POS_WEIGHT: 10.0
 
 # Inference
-# INFER: 'infer' [infer, train] # reproduce samroadplus on wild_road dataset
+INFER: 'train' # [infer, train]  reproduce samroadplus on wild_road dataset
 # This parameter is used only by the samroadplus model because the Node-guided resampling strategy is only applied during training and is not used during inference.
 # Refer to the source files `samroadplus/modelinfer.py` and `samroadplus/model.py` for details, as there are two versions of toponet in the source code.
 

@@ -18,7 +18,7 @@ from sam.segment_anything.modeling.common import LayerNorm2d
 import pprint
 import torchvision
 import numpy as np
-import vitdet
+
 from typing import Optional, List
 
 
@@ -372,6 +372,7 @@ class SAMRoadplus(pl.LightningModule):
         self.register_buffer("pixel_std", torch.Tensor([58.395, 57.12, 57.375]).view(-1, 1, 1), False)
         if self.config.NO_SAM:
             ### im1k + mae pre-trained vitb
+            import vitdet
             self.image_encoder = vitdet.VITBEncoder(image_size=image_size, output_feature_dim=prompt_embed_dim)
             self.matched_param_names = self.image_encoder.matched_param_names
         else:

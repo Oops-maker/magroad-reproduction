@@ -22,7 +22,7 @@ import pprint
 import torchvision
 import numpy as np
 
-import vitdet
+
 from typing import Optional, List
 from fvcore.nn import FlopCountAnalysis
 
@@ -619,6 +619,7 @@ class MaGRoad(pl.LightningModule):
 
         if self.config.NO_SAM:
             ### im1k + mae pre-trained vitb
+            import vitdet
             self.image_encoder = vitdet.VITBEncoder(image_size=image_size, output_feature_dim=prompt_embed_dim)
             self.matched_param_names = self.image_encoder.matched_param_names
         else:
