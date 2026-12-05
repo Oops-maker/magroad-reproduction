@@ -14,7 +14,7 @@ from sam.segment_anything.modeling.mask_decoder import MaskDecoder
 from sam.segment_anything.modeling.prompt_encoder import PromptEncoder
 from sam.segment_anything.modeling.transformer import TwoWayTransformer
 from sam.segment_anything.modeling.common import LayerNorm2d
-# import wandb
+from pytorch_lightning.loggers import TensorBoardLogger, WandbLogger
 import pprint
 import torchvision
 import numpy as np
@@ -757,17 +757,21 @@ class SAMRoadplus(pl.LightningModule):
         self.val_road_iou.reset()
         self.val_topo_f1.reset()
     
+    def _log_figure(self, key, fig):
+        try:
+            if isinstance(self.logger, WandbLogger):
+                self.logger.log_image(key=key, images=[fig], step=self.global_step)
+            else:
+                self.logger.experiment.add_figure(key, fig, self.global_step)
+        finally:
+            plt.close(fig)
+
     def _log_images(self, batch, mask_scores, prefix="train", max_viz=4):
-        """
-        Log mask prediction visualizations to TensorBoard.
-        """
-        # Visualize only occasionally for training, always first batch for validation
-        should_log = prefix == "val" or (prefix == "train" and self.global_rank == 0)
-        
-        if not should_log:
+        if not self.trainer.is_global_zero or self.trainer.sanity_checking:
             return
-        
-        # Log images to TensorBoard
+        if not isinstance(self.logger, (TensorBoardLogger, WandbLogger)):
+            return
+
         rgb = batch['rgb'][:max_viz]
         keypoint_mask = batch['keypoint_mask'][:max_viz]
         road_mask = batch['road_mask'][:max_viz]
@@ -806,8 +810,7 @@ class SAMRoadplus(pl.LightningModule):
             axs[4].axis('off')
             
             plt.tight_layout()
-            self.logger.experiment.add_figure(f'{prefix}_sample_{i}', fig, self.global_step)
-            plt.close(fig)
+            self._log_figure(f'{prefix}_sample_{i}', fig)
 
     def test_step(self, batch, batch_idx):
         # masks: [B, H, W]
@@ -869,13 +872,20 @@ class SAMRoadplus(pl.LightningModule):
                 
                 print(f'Best threshold {best_threshold:.6f}, P={best_precision:.6f} R={best_recall:.6f} F1={best_f1:.6f}')
                 
-                if self.global_rank == 0 and hasattr(self.logger, 'experiment'):
-                    # Log as text for visibility
-                    self.logger.experiment.add_text(
-                        f'{category}_best_threshold',
-                        f'Best threshold {float(best_threshold):.6f}, P={float(best_precision):.6f} R={float(best_recall):.6f} F1={float(best_f1):.6f}'
-                    )
-                    
+                if self.trainer.is_global_zero and isinstance(self.logger, (TensorBoardLogger, WandbLogger)):
+                    if isinstance(self.logger, WandbLogger):
+                        self.logger.log_metrics({
+                            f'{category}_best_threshold': float(best_threshold),
+                            f'{category}_precision': float(best_precision),
+                            f'{category}_recall': float(best_recall),
+                            f'{category}_f1': float(best_f1),
+                        }, step=self.global_step)
+                    else:
+                        self.logger.experiment.add_text(
+                            f'{category}_best_threshold',
+                            f'Best threshold {float(best_threshold):.6f}, P={float(best_precision):.6f} R={float(best_recall):.6f} F1={float(best_f1):.6f}'
+                        )
+
                     # Plot PR curve
                     try:
                         fig, ax = plt.subplots(1, 1, figsize=(8, 6))
@@ -887,8 +897,7 @@ class SAMRoadplus(pl.LightningModule):
                         ax.set_title(f'{category} Precision-Recall Curve')
                         ax.legend()
                         ax.grid(True)
-                        self.logger.experiment.add_figure(f'test_{category}_PR_Curve', fig, self.global_step)
-                        plt.close(fig)
+                        self._log_figure(f'test_{category}_PR_Curve', fig)
                     except Exception as plot_e:
                         print(f'Error plotting PR curve for {category}: {plot_e}')
             except Exception as e:

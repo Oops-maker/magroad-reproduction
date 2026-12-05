@@ -87,3 +87,11 @@ bash wildroad_metrics/apls_topo_parallel.sh \
 ```
 
 记录 checkpoint、三个阈值、成功评测的场景数和最终指标。论文表 2 中 SAM-Road++ 的百分制参考值为 TOPO-P 87.52、TOPO-R 68.69、TOPO-F1 76.74、APLS 69.72。公开代码使用 train + val patches 训练，以 test patches 做逐轮验证和阈值校准；最终报告应注明测试数据参与了模型选择。[论文表 2](https://arxiv.org/html/2512.10416v3#S5.T2)
+
+## W&B 实验记录
+
+WildRoad 的 SAMRoad++ 正式训练和阈值校准分别建立独立 run。手工验证环境时，请确认已安装 requirements.txt 中的 wandb 版本，并在有该团队项目写入权限的账号下完成 `wandb login`。两条原生启动命令沿用前文写法，项目与团队由代码指定。[共享 W&B 项目](https://wandb.ai/779881036-wuhan-university-of-technology/2026_12_1_SAMROAD++_Reproduction)
+
+- 在项目中筛选 group 为 `wildroad-samroadpp`、job type 为 `train`。先核对 run config 中的 YAML 参数、seed 和 precision，再看 loss、学习率和每轮验证图。五列从左到右依次为 RGB、关键点真值、道路真值、关键点预测、道路预测。训练图每五轮记录一次，验证图每轮记录一次，均取首个 batch 的前四个样本（至多四个）。
+- `--fast_dev_run` 和 `--dev_run` 用于本地调试。请在正式训练首轮验收 W&B 图像，并在本地 checkpoint 目录核对保存结果。
+- 筛选 job type 为 `calibrate`，通过 run config 中的 checkpoint 路径对应到所选权重。核对 topo 最佳阈值、precision、recall、F1 和 PR 曲线；kp 与 road 阈值读取后续脚本的终端输出。整图指标由第 6 步的评测脚本生成。

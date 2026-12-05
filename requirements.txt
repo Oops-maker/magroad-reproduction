@@ -27,3 +27,4 @@ torchaudio==2.2.2
 torchmetrics==1.4.0.post0
 torchvision==0.17.2
 tqdm==4.67.1
+wandb==0.28.0

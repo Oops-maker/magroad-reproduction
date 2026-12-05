@@ -8,6 +8,19 @@ def load_config(path):
         config_dict = yaml.safe_load(file)
     return Dict(config_dict)
 
+def wildroad_wandb_logger(config, job_type, **metadata):
+    from pytorch_lightning.loggers import WandbLogger
+
+    return WandbLogger(
+        project="2026_12_1_SAMROAD++_Reproduction",
+        entity="779881036-wuhan-university-of-technology",
+        group="wildroad-samroadpp",
+        job_type=job_type,
+        config={**config.to_dict(), **metadata},
+        log_model=False,
+    )
+
+
 def create_output_dir_and_save_config(output_dir_prefix, config, specified_dir=None):
     if specified_dir:
         output_dir = specified_dir

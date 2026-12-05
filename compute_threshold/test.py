@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from datasets.datamodule import DataSetModule
 
-from utils import load_config
+from utils import load_config, wildroad_wandb_logger
 from model import MaGRoad
 from sam_road_plus_model import SAMRoadplus
 
@@ -53,7 +53,13 @@ if __name__ == "__main__":
     checkpoint_callback = ModelCheckpoint(every_n_epochs=1, save_top_k=-1)
     lr_monitor = LearningRateMonitor(logging_interval='step')
 
-    tb_logger = TensorBoardLogger("lightning_logs", name="wild_road_test")
+    if model_name == "SAMRoadplus" and config.DATASET == "wildroad":
+        logger = wildroad_wandb_logger(
+            config, "calibrate", precision=args.precision,
+            checkpoint=str(Path(args.checkpoint).resolve()) if args.checkpoint else None,
+        )
+    else:
+        logger = TensorBoardLogger("lightning_logs", name="wild_road_test")
 
 
     trainer = pl.Trainer(
@@ -65,7 +71,7 @@ if __name__ == "__main__":
         precision=args.precision,
         accelerator="gpu",
         devices=[0],
-        logger=tb_logger,
+        logger=logger,
         # profiler=profiler
         )
 

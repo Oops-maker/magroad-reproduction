@@ -2,7 +2,7 @@ from argparse import ArgumentParser
 import torch
 from datasets.datamodule import DataSetModule
 
-from utils import load_config
+from utils import load_config, wildroad_wandb_logger
 from model import MaGRoad
 from sam_road_plus_model import SAMRoadplus
 
@@ -45,7 +45,8 @@ if __name__ == "__main__":
     torch.backends.cudnn.benchmark = True
     torch.backends.cudnn.enabled = True
     torch.set_float32_matmul_precision('high')
-    pl.seed_everything(seed=3407, workers=True)
+    seed = 3407
+    pl.seed_everything(seed=seed, workers=True)
 
     model_name = config.get("MODEL_NAME", "MaGRoad")
 
@@ -74,14 +75,17 @@ if __name__ == "__main__":
     )
     lr_monitor = LearningRateMonitor(logging_interval='step')
 
-    tb_logger = TensorBoardLogger("lightning_logs", name="wild_road_train")
+    if model_name == "SAMRoadplus" and config.DATASET == "wildroad" and not dev_run:
+        logger = wildroad_wandb_logger(config, "train", seed=seed, precision=args.precision)
+    else:
+        logger = TensorBoardLogger("lightning_logs", name="wild_road_train")
 
     trainer = pl.Trainer(
         max_epochs=config.TRAIN_EPOCHS,
         check_val_every_n_epoch=every_n_epoch,
         num_sanity_val_steps=2,
         callbacks=[checkpoint_callback, lr_monitor],
-        logger=tb_logger,
+        logger=logger,
         fast_dev_run=args.fast_dev_run,
         # strategy='ddp_find_unused_parameters_true',
         precision=args.precision,

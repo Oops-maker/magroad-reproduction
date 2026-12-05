@@ -46,3 +46,4 @@ datamodule.py
 compute_threshold/readme.md
 
 assets/temp
+/wandb/
