@@ -51,6 +51,8 @@ python train.py --config "$TRAIN_CFG"
 
 ## 5. 你选择 checkpoint 并校准阈值
 
+对于 2026-12-05 的训练 run `dzmchsd7`，按[最后一轮与最低验证损失权重的操作指南](experiments/2026-12-05-wildroad-dzmchsd7/README.md)分别完成两次校准和整图推理。
+
 在本次训练目录内选取 val_loss 最低的一轮，记下 epoch 和完整权重路径。阈值脚本调用 test_step，继续使用训练配置。先确认 `compute_threshold/dump/` 为空或不存在；若有旧输出，先另行归档，以免掺入本轮统计。
 
 ```bash
@@ -80,6 +82,8 @@ ls "$RUN/pred/graph/" | sort -V
 ```
 
 确认得到从 0.p 到 33.p 的 34 张场景图后，再运行作者的评测脚本。预测目录参数指向包含 graph 子目录的目录；最后两个参数是 APLS 和 TOPO 的 CPU 并行数，示例沿用作者 README。
+
+本次训练的两套预测各有一条可直接复制的命令，见[评测 epoch 24](experiments/2026-12-05-wildroad-dzmchsd7/README.md#评测-epoch-24) 和[评测 epoch 06](experiments/2026-12-05-wildroad-dzmchsd7/README.md#评测-epoch-06)。
 
 ```bash
 bash wildroad_metrics/apls_topo_parallel.sh \

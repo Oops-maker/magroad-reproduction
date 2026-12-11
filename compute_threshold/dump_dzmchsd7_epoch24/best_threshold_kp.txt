@@ -1,0 +1,5 @@
+best_t_u8=22
+best_t_float=0.086275
+precision=0.257694
+recall=0.435584
+f1=0.323817

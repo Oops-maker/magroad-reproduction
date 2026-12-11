@@ -1,0 +1,5 @@
+checkpoint,epoch,global_step,amp_scale,nonfinite_float_state_dict_tensors,nonfinite_adam_moment_tensors,max_finite_exp_avg_sq
+epoch=11-step=23832-val_loss=0.4036.ckpt,11,23832,131072.0,0,0,0.007338677532970905
+epoch=12-step=25818-val_loss=3.4279.ckpt,12,25818,8.0,0,0,1308227.375
+epoch=13-step=27804-val_loss=6.1678.ckpt,13,27804,0.0,0,0,29314488.0
+epoch=14-step=29790-val_loss=nan.ckpt,14,29790,0.0,229,458,

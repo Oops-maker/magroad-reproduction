@@ -47,3 +47,8 @@ compute_threshold/readme.md
 
 assets/temp
 /wandb/
+
+/compute_threshold/dump_*/batch_*/*.npy
+/wild_road_infer/*/graph/
+/wild_road_infer/*/mask/
+/wild_road_infer/*/viz/

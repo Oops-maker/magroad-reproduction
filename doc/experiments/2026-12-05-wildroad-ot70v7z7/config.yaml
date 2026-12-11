@@ -1,0 +1,170 @@
+_wandb:
+    value:
+        cli_version: 0.28.0
+        e:
+            szn50xdjnclnixmx4oqgsniiha4np8ca:
+                args:
+                    - --config
+                    - ./config/toponet_vitb_1024_wild_road.yaml
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 64
+                cpu_count_logical: 13
+                cudaVersion: "12.2"
+                disk:
+                    /:
+                        total: "20957446144"
+                        used: "17914134528"
+                email: wangchenglei@whut.edu.cn
+                executable: /vepfs-mlp2/queue010/20262202592/envs/highcold-benchmark-a100-cu121-py312-v1/bin/python
+                git:
+                    commit: 3e15188175c8943ebab151a775aa8c626d64cf02
+                    remote: https://github.com/xiaofei-guan/MaGRoad.git
+                gpu: NVIDIA A100-SXM4-80GB
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "85899345920"
+                      name: NVIDIA A100-SXM4-80GB
+                      uuid: GPU-15873000-1b66-2bd9-4a79-4bdd9c7ba700
+                host: di-20260823151449-5qb49
+                memory:
+                    total: "243873611776"
+                os: Linux-5.4.250-2-velinux1u1-amd64-x86_64-with-glibc2.35
+                program: /vepfs-mlp2/queue010/20262202592/research/MaGRoad-Reproduction-20261010/train.py
+                python: CPython 3.12.1
+                root: .
+                startedAt: "2026-12-05T08:19:40.039558Z"
+                writerId: szn50xdjnclnixmx4oqgsniiha4np8ca
+        m:
+            - "1": trainer/global_step
+              "6":
+                - 3
+              "7": []
+            - "2": '*'
+              "5": 1
+              "6":
+                - 1
+              "7": []
+        python_version: 3.12.1
+        t:
+            "1":
+                - 1
+                - 5
+                - 9
+                - 41
+                - 51
+                - 53
+                - 103
+            "2":
+                - 1
+                - 5
+                - 9
+                - 41
+                - 51
+                - 53
+                - 103
+            "3":
+                - 7
+                - 16
+                - 66
+            "4": 3.12.1
+            "5": 0.28.0
+            "12": 0.28.0
+            "13": linux-x86_64
+ANGLE_SIGMA:
+    value: 0.523598775598
+BASE_LR:
+    value: 0.001
+BATCH_SIZE:
+    value: 4
+BCE_POS_WEIGHT:
+    value: 10
+DATA_WORKER_NUM:
+    value: 8
+DATASET:
+    value: wildroad
+ENCODER_LORA:
+    value: false
+ENCODER_LR_FACTOR:
+    value: 0.1
+FOCAL_LOSS:
+    value: false
+FREEZE_ENCODER:
+    value: false
+INFER:
+    value: train
+INFER_BATCH_SIZE:
+    value: 8
+INFER_PATCHES_PER_EDGE:
+    value: 16
+INTERESTING_RADIUS:
+    value: 100
+INTR_SAMPLE_WEIGHT:
+    value: 2
+ITSC_NMS_RADIUS:
+    value: 50
+ITSC_THRESHOLD:
+    value: 0.133
+LAMBDA_COMPETE:
+    value: 0.2
+LAMBDA_TURN:
+    value: 0.4
+MAX_NEIGHBOR_QUERIES:
+    value: 16
+MODEL_NAME:
+    value: SAMRoadplus
+NEIGHBOR_RADIUS:
+    value: 200
+NO_SAM:
+    value: false
+NOISE_SCALE:
+    value: 3
+NUM_INTERPOLATIONS:
+    value: 32
+PATCH_SIZE:
+    value: 1024
+POOL_KERNEL_SIZES:
+    value:
+        - 3
+        - 9
+        - 15
+ROAD_NMS_RADIUS:
+    value: 50
+ROAD_THRESHOLD:
+    value: 0.839
+SAM_CKPT_PATH:
+    value: sam/ckpt/sam_vit_b_01ec64.pth
+SAM_VERSION:
+    value: vit_b
+SAMPLE_MARGIN:
+    value: 0
+SUBDIVIDE_RESOLUTION:
+    value: 20
+TOPO_SAMPLE_NUM:
+    value: 256
+TOPO_THRESHOLD:
+    value: 0.373
+TOPONET:
+    value: maGTopoNet
+TOPONET_VERSION:
+    value: normal
+TRAIN_EPOCHS:
+    value: 25
+USE_EDGE_BIAS:
+    value: true
+USE_FAST_NMS:
+    value: false
+USE_GEOMETRIC_FEATURES:
+    value: true
+USE_PATH_FEATURES:
+    value: true
+USE_POINT_FEATURES:
+    value: false
+USE_SAM_DECODER:
+    value: false
+precision:
+    value: 16-mixed
+seed:
+    value: 3407
