@@ -75,7 +75,7 @@ if __name__ == "__main__":
     )
     lr_monitor = LearningRateMonitor(logging_interval='step')
 
-    if model_name == "SAMRoadplus" and config.DATASET == "wildroad" and not dev_run:
+    if model_name == "SAMRoadplus" and not dev_run:
         logger = wildroad_wandb_logger(config, "train", seed=seed, precision=args.precision)
     else:
         logger = TensorBoardLogger("lightning_logs", name="wild_road_train")

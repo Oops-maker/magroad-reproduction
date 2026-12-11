@@ -1,5 +1,5 @@
 DATASET: 'globalscale'
-MODEL_NAME: 'MaGRoad' # MaGRoad, SAMRoadplus
+MODEL_NAME: 'SAMRoadplus' # MaGRoad, SAMRoadplus
 
 # IN1k + MAE only
 NO_SAM: False

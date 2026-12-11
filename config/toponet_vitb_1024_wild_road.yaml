@@ -47,12 +47,13 @@ INFER_BATCH_SIZE: 8
 SAMPLE_MARGIN: 0
 INFER_PATCHES_PER_EDGE: 16
 
+# wildroad+samroad++ epoch24
 # ======= topo ======
-# Best threshold 0.373291, P=0.984446 R=0.985454 F1=0.984950
+# Best threshold 0.385416, P=0.989049 R=0.991634 F1=0.990339
 # ========kp==========
-# Best threshold (uint8) = 34, float=0.133333, P=0.291688 R=0.493076 F1=0.366541
+# Best threshold (uint8) = 22, float=0.086275, P=0.257694 R=0.435584 F1=0.323817
 # ======road mask=======
-# Best threshold (uint8) = 214, float=0.839216, P=0.757051 R=0.804214 F1=0.779920
+# Best threshold (uint8) = 173, float=0.678431, P=0.753122 R=0.794448 F1=0.773233
 
 ITSC_THRESHOLD: 0.133
 ROAD_THRESHOLD: 0.839

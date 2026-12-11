@@ -3,7 +3,6 @@ import torch
 from torch.utils.data import Dataset
 import cv2
 import math
-import tcod
 from sklearn.neighbors import KDTree
 from skimage.draw import line
 import networkx as nx
@@ -155,6 +154,8 @@ def extract_graph_points(keypoint_mask, road_mask, config, use_fast_nms=True):
 
 
 def extract_graph_astar(keypoint_mask, road_mask, config):
+    import tcod
+
     kps = extract_graph_points(keypoint_mask, road_mask, config)
 
     # cost_field = create_cost_field(kps, road_mask)
